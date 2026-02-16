@@ -1,24 +1,36 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Contact from "./pages/Contact";
 
-const App = () => {
-  const count = useSelector((state) => state.count);
-  const dispatch = useDispatch();
-
+function App() {
   return (
     <div>
-      <h1>Redux Counter</h1>
-      <h2>{count}</h2>
+      <nav style={{ display: "flex", gap: "20px" }}>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/projects">Projects</Link>
+        <Link to="/contact">Contact</Link>
 
-      <button onClick={() => dispatch({ type: "INCREMENT" })}>
-        Increment
-      </button>
+        <a
+          href="https://prakashweb.framer.website/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Portfolio
+        </a>
+      </nav>
 
-      <button onClick={() => dispatch({ type: "DECREMENT" })}>
-        Decrement
-      </button>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
     </div>
   );
-};
+}
 
 export default App;
